@@ -1,0 +1,142 @@
+<!-- public/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Imperial Chronicles — Senate Live</title>
+  <link href="style.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="crypto-bg floating-coins"></div>
+
+  <div class="app">
+    <header class="glass-nav admin-header">
+      <div class="nav-brand">
+        <h1>Imperial Chronicles</h1>
+      </div>
+      <div class="live-indicator">SENATE LIVE •</div>
+    </header>
+
+    <main class="admin-dashboard">
+      <section class="content-section" id="imperialFeed">
+        <div class="section-header"><h2>Imperial Chronicles</h2></div>
+        <div class="feed-gallery">
+          <div class="cleopatra-reel">
+            <img src="cli1.jpeg" alt="cleo1">
+            <img src="cli3.jpeg" alt="cleo3">
+            <img src="cli5.jpeg" alt="cleo5">
+            <img src="cli2.jpeg" alt="cleo2">
+          </div>
+
+          <div class="feature-card">
+            <img src="cata.webp" alt="Carthage">
+            <div class="feature-meta">
+              <h3>The Battle of Carthage</h3>
+              <p>Imperial post by Ike</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="storiesSection" class="content-section">
+        <div class="section-header"><h2>Ancient Stories & Battles</h2></div>
+        <div class="stories-container" id="storiesContainer"></div>
+      </section>
+
+      <section id="backendSection" class="content-section">
+        <div class="section-header"><h2>Imperial Command Center</h2></div>
+        <div class="backend-container">
+          <div class="upload-form">
+            <h3>Create New Imperial Decree</h3>
+            <div class="form-group">
+              <label class="form-label">Title</label>
+              <input type="text" id="postTitle" class="form-input" placeholder="Enter post title...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Content</label>
+              <textarea id="postContent" class="form-textarea" placeholder="Enter your message..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Image URL (Optional)</label>
+              <input type="text" id="postImage" class="form-input" placeholder="Paste image URL...">
+            </div>
+            <button class="upload-btn" id="createPostBtn">Publish Decree</button>
+          </div>
+          <div class="upload-form">
+            <h3>Add to Battle Gallery</h3>
+            <div class="form-group">
+              <label class="form-label">Image URL</label>
+              <input type="text" id="galleryImage" class="form-input" placeholder="Paste image URL...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Caption</label>
+              <input type="text" id="galleryCaption" class="form-input" placeholder="Enter caption...">
+            </div>
+            <button class="upload-btn" id="addGalleryBtn">Add to Gallery</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Senate Live Chat & Colosseum -->
+      <section id="royalChatSection" class="content-section">
+        <div class="section-header"><h2>Imperial Senate — Live Council</h2></div>
+
+        <div class="royal-grid">
+          <div class="glass-card chat-panel">
+            <div class="chat-left">
+              <h3>Senate Login</h3>
+              <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" id="chatUsername" class="form-input" placeholder="ike / benita / doris">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" id="chatPassword" class="form-input" placeholder="password">
+              </div>
+              <div style="display:flex; gap:.5rem;">
+                <button class="upload-btn" id="chatSignInBtn">Sign In</button>
+                <button class="upload-btn" id="chatSignOutBtn" style="display:none;background:gray;">Sign Out</button>
+              </div>
+              <div id="chatLoginMsg" style="margin-top:.6rem;color:rgba(255,255,255,.85);font-size:.9rem;"></div>
+
+              <div style="margin-top:1rem;">
+                <h4>Council Members</h4>
+                <div id="chatUsersList" class="chat-users-list"></div>
+              </div>
+            </div>
+
+            <div class="chat-right">
+              <div id="chatWindow" class="chat-window glass-card">
+                <div id="chatMessages" class="chat-messages"></div>
+              </div>
+
+              <div class="chat-input-row">
+                <input id="chatMessageInput" class="form-input" type="text" placeholder="Type your message..." disabled>
+                <button id="chatSendBtn" class="upload-btn" disabled>Send</button>
+              </div>
+              <div id="chatTyping" class="chat-typing"></div>
+            </div>
+          </div>
+
+          <div class="glass-card colosseum-panel">
+            <h3>Colosseum — Live Events</h3>
+            <div id="colosseumEvents"></div>
+            <div style="margin-top:1rem;">
+              <input id="colTitle" class="form-input" placeholder="Event title (logged-in only)" />
+              <input id="colDesc" class="form-input" placeholder="Short description" />
+              <button id="colCreateBtn" class="upload-btn">Create Event</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
